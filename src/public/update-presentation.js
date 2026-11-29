@@ -70,8 +70,19 @@
     for (const [bannerId, actionId] of [['appUpdateBanner', '.app-update-actions'], ['updateBanner', '.update-actions']]) {
       const actions = document.getElementById(bannerId)?.querySelector(actionId);
       if (!actions || !bridge.openUpdateDetails) continue;
-      const details = document.createElement('button'); details.className = 'btn-outline update-later';
-      details.textContent = presentation(null, language()).details; details.onclick = () => bridge.openUpdateDetails(); actions.append(details);
+      const details = document.createElement('button'); details.className = 'btn-outline update-later update-details';
+      let status = null;
+      const render = next => {
+        status = next;
+        details.hidden = status?.state === 'downloaded';
+        details.textContent = presentation(status, language()).details;
+      };
+      details.onclick = () => bridge.openUpdateDetails(); actions.append(details);
+      bridge.onUpdateStatus?.(render);
+      bridge.getUpdateStatus?.().then(render).catch(() => {});
+      window.addEventListener('dubline-language-changed', () => render(status));
+      document.getElementById('language')?.addEventListener('change', () => render(status));
+      render(status);
     }
     if (!bridge.projectAssociation) return;
     const copy = {

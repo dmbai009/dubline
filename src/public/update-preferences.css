@@ -11,6 +11,9 @@
 .app > .update-channel { border:1px solid var(--border); border-radius:9px; padding:12px 14px; background:var(--panel); }
 .app-update-banner { background:var(--panel); color:var(--text); border-color:var(--accent); }
 .app-update-actions { flex-wrap:wrap; }
+#appUpdateBanner, #updateBanner { width:min(360px,calc(100vw - 36px)); padding:10px; gap:8px; }
+#appUpdateBanner .app-update-actions, #updateBanner .update-actions { margin-top:6px; gap:6px; flex-wrap:wrap; }
+.update-details[hidden] { display:none; }
 .guest-version-warning { border-color:var(--warn,#d99a24); }
 .guest-version-warning .app-update-copy { overflow-wrap:anywhere; }
 @media(prefers-reduced-motion:reduce) { .update-channel input[type="checkbox"]::before { transition:none; } }
